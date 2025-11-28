@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Horno Encantado - Panadería Artesanal</title>
+    <style>
+        /* --- ESTILOS GENERALES --- */
+        :root {
+            --color-principal: #ca7657;
+            --color-secundario: #da9982;
+            --color-fondo: #f5ecdc;
+            --color-texto: #333;
+            --color-accion: #D32F2F; /* Rojo para botones de compra */
+            --fuente-titulo: 'Georgia', serif;
+            --fuente-cuerpo: 'Arial', sans-serif;
+        }
+
+        body {
+            font-family: var(--fuente-cuerpo);
+            margin: 0;
+            padding: 0;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.6;
+            transition: overflow 0.3s;
+        }
+        body.modal-open {
+            overflow: hidden;
+        }
+
+        header {
+            background-color: var(--color-principal);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            border: 15px solid transparent;
+            border-image: url('tira-navidena.png') 30 round; /* Tira navideña */
+        }
+
+        header h1 {
+            font-family: var(--fuente-titulo);
+            margin-bottom: 5px;
+            font-size: 2.8em;
+            text-shadow: 0 0 5px #ff0000, 0 0 10px #ff9900;
+            color: white;
+            animation: 
+                parpadeo-luz 2s infinite alternate,
+                cambio-color 4s infinite alternate;
+        }
+        header p {
+            margin-top: 0;
+            font-style: italic;
+            font-size: 1.1em;
+        }
+
+        /* --- ANIMACIONES DE LUCES --- */
+        @keyframes parpadeo-luz {
+            0% { opacity: 1; text-shadow: 0 0 5px #ff9900; }
+            50% { opacity: 0.8; text-shadow: none; }
+            100% { opacity: 1; text-shadow: 0 0 15px #ff0000; }
+        }
+        @keyframes cambio-color {
+            0% { text-shadow: 0 0 10px #00ff00; }
+            50% { text-shadow: 0 0 10px #ff0000; }
+            100% { text-shadow: 0 0 10px #0000ff; }
+        }
+
+        /* --- BARRA DE NAVEGACIÓN Y CARRITO --- */
+        nav {
+            background-color: var(--color-secundario);
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+        nav a {
+            display: inline-block;
+            color: white;
+            padding: 15px 25px;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        nav a:hover {
+            background-color: var(--color-principal);
+        }
+
+        /* Botón de Carrito Superior Derecho */
+        #carrito-btn {
+            position: fixed;
+            right: 20px;
+            top: 100px;
+            z-index: 900;
+            
+            background-color: var(--color-principal); /* Usamos el color principal para el fondo del botón */
+            color: white;
+            
+            /* MODIFICACIÓN: Hacemos que el botón sea pequeño y redondo */
+            border: none;
+            padding: 10px 12px; 
+            border-radius: 50%; /* Lo hacemos circular */
+            width: 60px; /* Ancho fijo para el círculo */
+            height: 60px; /* Alto fijo para el círculo */
+            
+            /* Centramos el icono (o emoji) dentro del botón */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.2em; /* Tamaño grande para el emoji */
+            
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        #carrito-btn:hover {
+            background-color: #A1887F;
+        }
+        #contador-carrito {
+            position: absolute; /* Posición absoluta sobre el botón */
+            top: -5px; 
+            right: -5px; 
+            
+            background-color: var(--color-accion); /* Color rojo (acción) */
+            color: white;
+            
+            padding: 2px 7px;
+            border-radius: 50%;
+            font-size: 0.7em; /* Texto pequeño */
+            font-weight: bold;
+            /* Asegura que el contador se mantenga visible y no se deforme */
+            min-width: 15px; 
+            text-align: center;
+        }
+
+        /* --- ESTILOS DE SECCIONES --- */
+        .seccion {
+            padding: 40px 15%;
+            margin: 20px 0;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            display: none;
+        }
+        .seccion.active {
+            display: block;
+        }
+        .seccion h2 {
+            text-align: center;
+            color: var(--color-principal);
+            border-bottom: 3px solid var(--color-secundario);
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+            font-family: var(--fuente-titulo);
+        }
+
+        /* --- SECCIÓN INICIO (LOGO) --- */
+        .logo-bienvenida {
+            display: block;
+            margin: 0 auto 30px auto;
+            max-width: 250px;
+            height: auto;
+            border-radius: 50%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .bienvenida {
+            text-align: center;
+            font-size: 1.2em;
+        }
+        .bienvenida strong {
+            color: var(--color-accion);
+            font-size: 1.5em;
+            display: block;
+            margin: 15px 0 25px;
+        }
+        .redes-sociales {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 0.9em;
+        }
+        .redes-sociales a {
+            color: var(--color-principal);
+            margin: 0 10px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .redes-sociales a:hover {
+            text-decoration: underline;
+        }
+
+        /* --- ESTILOS DE PRODUCTOS con Imágenes y Precios --- */
+        .productos-grid {
+            display: flex; /* Cambiamos a flexbox para apilar las listas */
+            flex-direction: column; 
+            gap: 25px; /* Espacio entre categorías */
+        }
+        .lista-producto {
+            border: 1px solid var(--color-secundario);
+            padding: 15px;
+            border-radius: 8px;
+        }
+        .lista-producto ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        .lista-producto ul li {
+            display: flex;
+            align-items: center;
+            justify-content: space-between; 
+            margin-bottom: 15px; 
+            border-left: 3px solid var(--color-principal);
+            padding-left: 10px;
+            height: auto; 
+            flex-wrap: nowrap;
+        }
+        .producto-info {
+            display: flex;
+            align-items: center; /* Alineación central vertical de la imagen y el texto */
+            flex-grow: 1; 
+            padding-right: 5px; 
+            max-width: 70%; 
+            gap: 15px;
+        }
+        .producto-nombre {
+            display: block;
+            max-width: 100%;
+            word-break: break-word; 
+            padding-top: 0; /* Centramos el texto con la imagen, eliminamos padding superior */
+            font-size: 1.5em; /* Texto un poco más grande */
+            font-weight: 500; /* Hace que el nombre se vea más prominente */
+            color: var(--color-texto);
+        }
+        .producto-precio {
+            color: var(--color-accion);
+            font-weight: bold;
+            white-space: nowrap;
+            margin-left: 5px; 
+            flex-shrink: 0;
+        }
+
+        /* Botón de Añadir al Carrito */
+        .btn-add {
+            background-color: #008000;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 5px 10px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-left: 5px;
+            flex-shrink: 0;
+        }
+        .btn-add:hover {
+            background-color: #006400;
+        }
+        .btn-eliminar {
+            background-color: #ff5555; /* Rojo suave */
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 5px 10px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            line-height: 1;
+            height: 30px; /* Mantener la altura uniforme */
+        }
+        .btn-eliminar:hover {
+            background-color: #ff0000;
+        }
+
+        .producto-img {
+            cursor: pointer;
+            width: 70px;
+            height: 70px;
+            margin-right: 15px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid var(--color-principal);
+            transition: transform 0.2s;
+            flex-shrink: 0;
+        }
+        .producto-img:hover {
+             transform: scale(1.05);
+        }
+
+        /* Colores para festividades */
+        .san-valentin { background-color: #f8e0f1; }
+        .dieciseis-sept { background-color: #E0F8E0; }
+        .dia-muertos { background-color: #ffe9cd; }
+        .navidad { background-color: #f8e0e9; }
+
+        /* --- SECCIÓN CONTACTO y QUIENES SOMOS (Sin cambios) --- */
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--color-principal);
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+            margin-top: 40px;
+            font-size: 0.9em;
+        }
+        /* --- SECCIÓN CONTACTO --- */
+        .info-contacto {
+            display: flex;
+            justify-content: space-between; 
+            flex-wrap: wrap; 
+            text-align: left; 
+            max-width: 800px; 
+            margin: 0 auto; 
+        }
+        .contacto-item {
+            width: 48%; 
+            min-width: 250px; 
+            margin-bottom: 20px; 
+            padding: 15px;
+            background-color: #f7f7f7;
+            border-radius: 5px;
+            box-sizing: border-box; 
+        }
+
+        /* Selector específico para la Localización (el tercer elemento) */
+        .info-contacto .contacto-item:nth-child(3) {
+            width: 100%; 
+        }
+
+        .contacto-item strong {
+            display: block;
+            color: var(--color-principal);
+            margin-top: 5px;
+            font-size: 1.1em; 
+        }
+        .contacto-item h3 {
+            margin-top: 0;
+            font-size: 1.2em;
+            color: var(--color-principal);
+        }
+        
+        /* --- VISOR DE IMAGENES (LIGHTBOX) Y MODALES --- */
+        #visor-imagen, #modal-carrito, #modal-pago {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            overflow: auto;
+            padding-top: 60px;
+        }
+        #contenido-visor {
+            margin: auto;
+            display: block;
+            width: 80%;
+            max-width: 700px;
+            animation-name: zoom;
+            animation-duration: 0.6s;
+        }
+        #imagen-grande {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+        #contenido-modal {
+            background-color: white;
+            margin: 5% auto; 
+            padding: 20px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            animation-name: zoom;
+            animation-duration: 0.6s;
+            /* --- CAMBIO CLAVE 1: Hace que el modal sea el punto de referencia --- */
+            position: relative;
+        }
+        .lista-carrito {
+            list-style: none;
+            padding: 0;
+        }
+        .lista-carrito li {
+            padding: 8px 0;
+            border-bottom: 1px dotted #ccc;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .total-carrito {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: var(--color-principal);
+            margin-top: 10px;
+            text-align: right;
+        }
+        .btn-pagar {
+            background-color: #008000;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 15px;
+            font-size: 1.1em;
+            transition: background-color 0.2s;
+        }
+        .btn-pagar:hover {
+            background-color: #006400;
+        }
+        .form-control {
+            margin-bottom: 15px;
+        }
+        .form-control label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .form-control input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        .btn-cierre {
+            position: absolute; /* Ancla la 'x' a la posición relativa del #contenido-modal */
+            top: 10px;
+            right: 20px;
+            /* El resto de estilos se mantiene igual */
+            font-size: 30px;
+            font-weight: bold;
+            color: #333;
+            cursor: pointer;
+        }
+        .btn-cierre:hover {
+            color: #ff0000;
+        }
+        
+        @keyframes zoom {
+            from {transform: scale(0)} 
+            to {transform: scale(1)}
+        }
+
+                /* Busca el selector para el Contenedor Principal de Contacto y Modifícalo */
+        .info-contacto {
+            display: flex;
+            justify-content: space-between; 
+            flex-wrap: wrap; 
+            text-align: left; 
+            max-width: 800px; 
+            margin: 0 auto; 
+            /* AÑADIDO: Permite el apilamiento en pantallas pequeñas si es necesario */
+        }
+
+        /* Busca el selector para los Ítems de Contacto y Modifícalo */
+        .contacto-item {
+            /* Por defecto, ocupa el 48% para PC */
+            width: 48%; 
+            min-width: 250px; 
+            margin-bottom: 20px; 
+            padding: 15px;
+            background-color: #f7f7f7;
+            border-radius: 5px;
+            box-sizing: border-box; 
+        }
+        /* Asegura que el último ítem (Localización) ocupe el 100% en PC/Tablet */
+        .info-contacto .contacto-item:nth-child(3) {
+            width: 100%; 
+        }
+
+        /* Busca el Bloque Media Query (Responsividad) y Modifícalo */
+        @media (max-width: 768px) {
+            /* --- AJUSTE CLAVE 1: NAV BAR (Menú) --- */
+            nav {
+                /* Fuerza la navegación a colapsarse verticalmente */
+                flex-direction: column; 
+                align-items: center;
+                position: static; /* Asegura que la barra NAV se mueva con el scroll */
+                padding-bottom: 5px;
+            }
+            nav a {
+                width: 100%; /* Hace que cada enlace ocupe todo el ancho */
+                padding: 10px 0;
+                text-align: center;
+            }
+            
+            /* --- AJUSTE CLAVE 2: CARRITO FLOTANTE (#carrito-btn) --- */
+            #carrito-btn {
+                /*
+                * Mantenemos 'position: fixed' para que no se mueva al hacer scroll.
+                * Aumentamos 'top' a 150px para bajarlo y despejar el título largo.
+                */
+                position: fixed; 
+                top: 150px; /* <--- VALOR AJUSTADO PARA EVITAR SUPERPOSICIÓN EN MÓVILES */
+                right: 10px; /* Lo mueve ligeramente a la derecha */
+                padding: 10px 12px;
+                
+                /* Aseguramos que el botón del carrito sea circular en móvil */
+                width: 60px; 
+                height: 60px;
+                border-radius: 50%;
+                
+                /* El z-index: 900 se aplica desde la regla global, no se necesita repetir aquí */
+            }
+
+            /* --- AJUSTE CLAVE 3: CONTACTO E ÍTEMS --- */
+            .contacto-item {
+                width: 100%; /* Forzamos a que todos los recuadros de contacto se apilen */
+                max-width: none;
+                margin-left: 0;
+                margin-right: 0;
+            }
+            
+            /* --- AJUSTES VISUALES MENORES --- */
+            .seccion {
+                padding: 20px 5%;
+            }
+            .logo-bienvenida {
+                max-width: 180px; 
+            }
+            .producto-img {
+                width: 50px; 
+                height: 50px;
+            }
+            #contenido-visor {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <div id="visor-imagen" onclick="cerrarVisor(event)">
+      <span id="titulo-producto"></span>
+      <div id="contenido-visor">
+        <img id="imagen-grande">
+      </div>
+    </div>
+    
+    <div id="modal-carrito">
+        <div id="contenido-modal">
+            <span class="btn-cierre" onclick="cerrarModal('modal-carrito')">&times;</span>
+            <h2>🛍️ Carrito de Compras</h2>
+            <ul id="lista-carrito" class="lista-carrito">
+                </ul>
+            <div id="total-carrito" class="total-carrito"></div>
+            <button class="btn-pagar" onclick="abrirModalPago()">Pagar</button>
+        </div>
+    </div>
+
+    <div id="modal-pago">
+        <div id="contenido-modal">
+            <span class="btn-cierre" onclick="cerrarModal('modal-pago')">&times;</span>
+            <h2>💳 Pago</h2>
+            <p>Total a Pagar: <span id="total-pago-modal" class="total-carrito"></span></p>
+            <form onsubmit="procesarPago(event)">
+                <div class="form-control">
+                    <label for="nombre-tarjeta">Nombre en la Tarjeta</label>
+                    <input type="text" id="nombre-tarjeta" required placeholder="Ej: Javier B. Carrillo">
+                </div>
+                <div class="form-control">
+                    <label for="numero-tarjeta">Número de Tarjeta</label>
+                    <input type="text" id="numero-tarjeta" required pattern="\d{16}" placeholder="16 dígitos">
+                </div>
+                <div class="form-control">
+                    <label for="fecha-vencimiento">Fecha de Vencimiento (MM/AA)</label>
+                    <input type="text" id="fecha-vencimiento" required pattern="\d{2}/\d{2}" placeholder="MM/AA">
+                </div>
+                <div class="form-control">
+                    <label for="cvv">CVV</label>
+                    <input type="text" id="cvv" required pattern="\d{3,4}" placeholder="3 o 4 dígitos">
+                </div>
+                <button type="submit" class="btn-pagar" style="background-color: var(--color-principal);">Confirmar Compra</button>
+            </form>
+        </div>
+    </div>
+
+    <header>
+        <h1>El Horno Encantado</h1>
+        <p>El calor del horno, hace la magia en tu mesa</p>
+    </header>
+
+    <nav>
+        <a onclick="mostrarSeccion('inicio')">Inicio</a>
+        <a onclick="mostrarSeccion('productos')">Productos</a>
+        <a onclick="mostrarSeccion('quienes-somos')">Quiénes Somos</a>
+        <a onclick="mostrarSeccion('contacto')">Contacto</a>
+        
+    </nav>
+
+        <button id="carrito-btn" onclick="abrirModal('modal-carrito')">
+        🛒 <span id="contador-carrito">0</span>
+        </button>
+
+    <section id="inicio" class="seccion active">
+        
+        <img src="logo.jpg" alt="Logo El Horno Encantado" class="logo-bienvenida">
+        
+        <h2>Bienvenido</h2>
+        
+        <div class="bienvenida">
+            <p>¡Hola! Somos "El Horno Encantado", tu nueva panadería artesanal en Tuxpan. Te invitamos a descubrir el sabor y la frescura que solo se logra con pasión y los mejores ingredientes.</p>
+            <strong>¡GRAN APERTURA! Nuestro nuevo local ya te espera en Plaza Cristal Tuxpan. ¡Ven a probar la magia!</strong>
+            <p>Aquí, cada pieza de pan y repostería tiene un toque especial, casi mágico, esperando despertar una sonrisa y una emoción en ti. Te ofrecemos calidad, calidez y un servicio inigualable.</p>
+        </div>
+        
+        <div class="redes-sociales">
+            <p>Síguenos en nuestras redes para conocer promociones y novedades:</p>
+            <a href="https://www.facebook.com/profile.php?id=61583790879197" target="_blank">Facebook</a> | 
+            <a href="https://www.instagram.com/el_horno_encantado_25" target="_blank">Instagram</a> | 
+            <a href="https://www.tiktok.com/@elhornoencantado7" target="_blank">TikTok</a>
+        </div>
+    </section>
+
+    <section id="productos" class="seccion">
+    <h2>Nuestros Productos Mágicos</h2>
+    
+    <div class="productos-grid">
+        
+        <div class="lista-producto">
+            <h3>Variedad de Pan</h3>
+            <ul>
+                <li data-nombre="Concha de vainilla" data-precio="8.00">
+                    <div class="producto-info">
+                        <img src="https://i.pinimg.com/736x/ab/5e/92/ab5e923fab62ee19f89b781cd3c67974.jpg" alt="Concha de vainilla" class="producto-img" onclick="abrirVisor('https://i.pinimg.com/736x/ab/5e/92/ab5e923fab62ee19f89b781cd3c67974.jpg')">
+                        <span class="producto-nombre">Concha de vainilla</span>
+                    </div>
+                    <span class="producto-precio">MXN $8.00</span>
+                    <button class="btn-add" onclick="agregarAlCarrito(this)">+</button>
+                </li>
+                <li data-nombre="Concha de chocolate" data-precio="8.00">
+                    <div class="producto-info">
+                        <img src="https://yola-mexican-bakery.myshopify.com/cdn/shop/files/Conchadechocolate.jpg?v=1692733474" alt="Concha de chocolate" class="producto-img" onclick="abrirVisor('https://yola-mexican-bakery.myshopify.com/cdn/shop/files/Conchadechocolate.jpg?v=1692733474')">
+                        <span class="producto-nombre">Concha de chocolate</span>
+                    </div>
+                    <span class="producto-precio">MXN $8.00</span>
+                    <button class="btn-add" onclick="agregarAlCarrito(this)">+</button>
+                </li>
+                <li data-nombre="Concha de fresa" data-precio="8.00">
+                    <div class="producto-info">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJB0tJASYDn8SBxydEhe-ibpqm1Jt8eEUpaDyXxZh_ROwqCgu0YU1lW8XMlT2wjSucr4M&usqp=CAU" alt="Concha de fresa" class="producto-img" onclick="abrirVisor('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJB0tJASYDn8SBxydEhe-ibpqm1Jt8eEUpaDyXxZh_ROwqCgu0YU1lW8XMlT2wjSucr4M&usqp=CAU')">
+                        <span class="producto-nombre">Concha de fresa</span>
+                    </div>
+                    <span class="producto-precio">MXN $8.00</span>
+                    <button class="btn-add" onclick="agregarAlCarrito(this)">+</button>
+                </li>
+                <li data-nombre="Cuernitos" data-precio="7.00">
+                    <div class="producto-info">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTzEOcFtdFThlkWwBeG9NM3_Yb9fWu8jQ0VzA&s" alt="Cuernitos" class="producto-img" onclick="abrirVisor('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTzEOcFtdFThlkWwBeG9NM3_Yb9fWu8jQ0VzA&s')">
+                        <span class="producto-nombre">Cuernitos</span>
+                    </div>
+                    <span class="producto-precio">MXN $7.00</span>
+                    <button class="btn-add" onclick="agregarAlCarrito(this)">+</button>
+                </li>
+                <li data-nombre="Orejas" data-precio="8.00">
+                    <div class="producto-info">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRo4RJMQEvlSmmV9oQi6V4xMc1yBF68WocV5Q&s" alt="Orejas" class="producto-img" onclick="abrirVisor('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRo4RJMQEvlSmmV9oQi6V4xMc1yBF68WocV5Q&s')">
+                        <span class="producto-nombre">Orejas</span>
+                    </div>
+                    <span class="producto-precio">MXN $8.00</span>
+                    <button class="btn-add" onclick="agregarAlCarrito(this)">+</button>
+                </li>
+                <li data-nombre="Yoyos" data-precio="10.00">
+                    <div class="producto-info">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9mR8tFcLaEZyJ_bowQCjgr_n7r9skgcI3ow&s" alt="Yoyos" class="producto-img" onclick="abrirVisor('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9mR8tFcLaEZyJ_bowQCjgr_n7r9skgcI3ow&s')">
+                        <span class="producto-nombre">Yoyos</span>
+                    </div>
+                    <span class="producto-precio">MXN $10.00</span>
+                    <button class="btn-add" onclick="agregarAlCarrito(this)">+</button>
+                </li>
+                <li data-nombre="Barquillo relleno" data-precio="11.00">
+                    <div class="producto-info">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMnn7GXwHVF8cuMkBSlbFHOe0dXLNaOfxrRg&s" alt="Barquillo relleno" class="producto-img" onclick="abrirVisor('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMnn7GXwHVF8cuMkBSlbFHOe0dXLNaOfxrRg&s')">
+                        <span class="producto-nombre">Barquillo relleno</span>
+                    </div>
+                    <span class="producto-precio">MXN $11.00</span>
+                    <button class="btn-add" onclick="agregarAlCarrito(this)">+</button>
+                </li>
+                <li data-nombre="Barquillo de chocolate" data-precio="11.00">
+                    <div class="producto-info">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSlMQSc9d9VtDcQtqKxyl5QIpgO5O7zKeDfxiF91M8Fi3Jo2Mz8TR_oc441uBzi3p3ZQsA&usqp=CAU" alt="Barquillo de chocolate" class="producto-img" onclick="abrirVisor('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSlMQSc9d9VtDcQtqKxyl5QIpgO5O7zKeDfxiF91M8Fi3Jo2Mz8TR_oc441uBzi3p3ZQsA&usqp=CAU')">
+                        <span class="producto-nombre">Barquillo de chocolate</span>
+                    </div>
+                    <span class="producto-precio">MXN $11.00</span>
+                    <button class="btn-add" onclick="agregarAlCarrito(this)">+</button>
+                </li>
+                <li data-nombre="Bolillo" data-precio="1.80">
+                    <div class="producto-info">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXE54HtE3mOXF9eUFixRAxbG1derTEhFXopA&s" alt="Bolillo" class="producto-img" onclick="abrirVisor('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXE54HtE3mOXF9eUFixRAxbG1derTEhFXopA&s')">
+                        <span class="producto-nombre">Bolillo</span>
+                    </div>
+                    <span class="producto-precio">MXN $1.80</span>
+                    <button class="btn-add" onclick="agregarAlCarrito(this)">+</button>
+                </li>
+                <li data-nombre="Panqué de vainilla" data-precio="38.50">
+                    <div class="producto-info">
+                        <img src="https://cdn7.kiwilimon.com/recetaimagen/23412/960x640/16221.png.jpg" alt="Panqué de vainilla" class="producto-img" onclick="abrirVisor('https://cdn7.kiwilimon.com/recetaimagen/23412/960x640/16221.png.jpg')">
+                        <span class="producto-nombre">Panqué de vainilla</span>
+                    </div>
+                    <span class="producto-precio">MXN $38.50</span>
+                    <button class="btn-add" onclick="agregarAlCarrito(this)">+</button>
+                </li>
+                <li data-nombre="Panqué de chocolate" data-precio="38.50">
+                    <div class="producto-info">
+                        <img src="https://blog.pizcadesabor.com/wp-content/uploads/2012/09/panque-de-zucchini-con-chocolate.jpg" alt="Panqué de chocolate" class="producto-img" onclick="abrirVisor('https://blog.pizcadesabor.com/wp-content/uploads/2012/09/panque-de-zucchini-con-chocolate.jpg')">
+                        <span class="producto-nombre">Panqué de chocolate</span>
+                    </div>
+                    <span class="producto-precio">MXN $38.50</span>
+                    <button class="btn-add" onclick="agregarAlCarrito(this)">+</button>
+                </li>
+                <li data-nombre="Pan de ojo" data-precio="9.00">
+                    <div class="producto-info">
+                        <img src="https://i.ytimg.com/vi/G68OFrdOqCo/maxresdefault.jpg" alt="Pan de ojo" class="producto-img" onclick="abrirVisor('https://i.ytimg.com/vi/G68OFrdOqCo/maxresdefault.jpg')">
+                        <span class="producto-nombre">Pan de ojo</span>
+                    </div>
+                    <span class="producto-precio">MXN $9.00</span>
+                    <button class="btn-add" onclick="agregarAlCarrito(this)">+</button>
+                </li>
+                <li data-nombre="Magdalenas" data-precio="8.00">
+                    <div class="producto-info">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSt6fnc26z3X65l82Ml8Y1_w9o12u5JVj68qg&s" alt="Magdalenas" class="producto-img" onclick="abrirVisor('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSt6fnc26z3X65l82Ml8Y1_w9o12u5JVj68qg&s')">
+                        <span class="producto-nombre">Magdalenas</span>
+                    </div>
+                    <span class="producto-precio">MXN $8.00</span>
+                    <button class="btn-add" onclick="agregarAlCarrito(this)">+</button>
+                </li>
+                <li data-nombre="Magdalenas de fresa" data-precio="9.00">
+                    <div class="producto-info">
+                        <img src="https://i.ytimg.com/vi/gw56dVnKES8/maxresdefault.jpg" alt="Magdalenas de fresa" class="producto-img" onclick="abrirVisor('https://i.ytimg.com/vi/gw56dVnKES8/maxresdefault.jpg')">
+                        <span class="producto-nombre">Magdalenas de fresa</span>
+                    </div>
+                    <span class="producto-precio">MXN $9.00</span>
+                    <button class="btn-add" onclick="agregarAlCarrito(this)">+</button>
+                </li>
+                <li data-nombre="Magdalenas rellenas de chocolate" data-precio="9.00">
+                    <div class="producto-info">
+                        <img src="https://i.ytimg.com/vi/TZ9jUZcjxb4/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLAj6EKyzztPueXkLIbOW3jGnblZcg" alt="Magdalenas rellenas de chocolate" class="producto-img" onclick="abrirVisor('https://i.ytimg.com/vi/TZ9jUZcjxb4/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLAj6EKyzztPueXkLIbOW3jGnblZcg')">
+                        <span class="producto-nombre">Magdalenas rellenas de chocolate</span>
+                    </div>
+                    <span class="producto-precio">MXN $9.00</span>
+                    <button class="btn-add" onclick="agregarAlCarrito(this)">+</button>
+                </li>
+                <li data-nombre="Galletas de mantequilla" data-precio="7.00">
+                    <div class="producto-info">
+                        <img src="https://i.ytimg.com/vi/ILxfwAeSjlA/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCWRtQk8zkjW2FMnw5WhHWa4r2Isw" alt="Galletas de mantequilla" class="producto-img" onclick="abrirVisor('https://i.ytimg.com/vi/ILxfwAeSjlA/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCWRtQk8zkjW2FMnw5WhHWa4r2Isw')">
+                        <span class="producto-nombre">Galletas de mantequilla</span>
+                    </div>
+                    <span class="producto-precio">MXN $7.00</span>
+                    <button class="btn-add" onclick="agregarAlCarrito(this)">+</button>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="lista-producto">
+            <h3>Pastelería</h3>
+            <p>(Disponibles en tamaño mediano y grande)</p>
+            <ul>
+                <li data-nombre="Pastel de 3 leches (Med)" data-precio="260.00">
+                    <div class="producto-info">
+                        <img src="https://pasteleriacaty.com/wp-content/uploads/2019/12/ps-tres-leches-combinado-1.jpg" alt="Pastel de 3 leches mediano" class="producto-img" onclick="abrirVisor('https://pasteleriacaty.com/wp-content/uploads/2019/12/ps-tres-leches-combinado-1.jpg')">
+                        <span class="producto-nombre">Pastel de 3 leches (Med)</span>
+                    </div>
+                    <span class="producto-precio">MXN $260.00</span>
+                    <button class="btn-add" onclick="agregarAlCarrito(this)">+</button>
+                </li>
+                <li data-nombre="Pastel de vainilla con durazno (Med)" data-precio="260.00">
+                    <div class="producto-info">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSivBj2X8VaNdWbjHt-y7mMsxY4UJgK_hKoaw&s" alt="Pastel de vainilla con durazno mediano" class="producto-img" onclick="abrirVisor('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSivBj2X8VaNdWbjHt-y7mMsxY4UJgK_hKoaw&s')">
+                        <span class="producto-nombre">Pastel de vainilla con durazno (Med)</span>
+                    </div>
+                    <span class="producto-precio">MXN $260.00</span>
+                    <button class="btn-add" onclick="agregarAlCarrito(this)">+</button>
+                </li>
+                <li data-nombre="Pastel de frutas (Med)" data-precio="280.00">
+                    <div class="producto-info">
+                        <img src="https://cdn0.recetasgratis.net/es/posts/3/5/9/tarta_de_frutas_sin_horno_60953_orig.jpg" alt="Pastel de frutas mediano" class="producto-img" onclick="abrirVisor('https://cdn0.recetasgratis.net/es/posts/3/5/9/tarta_de_frutas_sin_horno_60953_orig.jpg')">
+                        <span class="producto-nombre">Pastel de frutas (Med)</span>
+                    </div>
+                    <span class="producto-precio">MXN $280.00</span>
+                    <button class="btn-add" onclick="agregarAlCarrito(this)">+</button>
+                </li>
+                <li data-nombre="Pastel de chocolate profundo (Med)" data-precio="290.00">
+                    <div class="producto-info">
+                        <img src="https://i.ytimg.com/vi/AhQgHqd4N4c/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCIGnggBBGG8Z8EpPF4nzbVcl2zDA" alt="Pastel de chocolate profundo mediano" class="producto-img" onclick="abrirVisor('https://i.ytimg.com/vi/AhQgHqd4N4c/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCIGnggBBGG8Z8EpPF4nzbVcl2zDA')">
+                        <span class="producto-nombre">Pastel de chocolate profundo (Med)</span>
+                    </div>
+                    <span class="producto-precio">MXN $290.00</span>
+                    <button class="btn-add" onclick="agregarAlCarrito(this)">+</button>
+                </li>
+                <li data-nombre="Pastel capas de chocolate y fresa (Med)" data-precio="290.00">
+                    <div class="producto-info">
+                        <img src="https://recetas.coosur.com/wp-content/uploads/sites/2/2023/11/tarta-de-chocolate-con-fresas.jpg" alt="Pastel capas de chocolate y fresa mediano" class="producto-img" onclick="abrirVisor('https://recetas.coosur.com/wp-content/uploads/sites/2/2023/11/tarta-de-chocolate-con-fresas.jpg')">
+                        <span class="producto-nombre">Pastel capas de chocolate y fresa (Med)</span>
+                    </div>
+                    <span class="producto-precio">MXN $290.00</span>
+                    <button class="btn-add" onclick="agregarAlCarrito(this)">+</button>
+                </li>
+                <li data-nombre="Pastel de 3 leches" data-precio="350.00">
+                    <div class="producto-info">
+                        <img src="https://chedrauimx.vtexassets.com/arquivos/ids/58423034-800-auto?v=638986038412400000&width=800&height=auto&aspect=true" alt="Pastel de 3 leches" class="producto-img" onclick="abrirVisor('https://chedrauimx.vtexassets.com/arquivos/ids/58423034-800-auto?v=638986038412400000&width=800&height=auto&aspect=true')">
+                        <span class="producto-nombre">Pastel de 3 leches</span>
+                    </div>
+                    <span class="producto-precio">MXN $350.00</span>
+                    <button class="btn-add" onclick="agregarAlCarrito(this)">+</button>
+                </li>
+                <li data-nombre="Pastel de vainilla con durazno" data-precio="350.00">
+                    <div class="producto-info">
+                        <img src="https://img-global.cpcdn.com/recipes/ccc1270222b3d473/680x781cq80/torta-de-vainilla-con-chantilly-duraznos-y-cerezas-foto-principal.jpg" alt="Pastel de vainilla con durazno" class="producto-img" onclick="abrirVisor('https://img-global.cpcdn.com/recipes/ccc1270222b3d473/680x781cq80/torta-de-vainilla-con-chantilly-duraznos-y-cerezas-foto-principal.jpg')">
+                        <span class="producto-nombre">Pastel de vainilla con durazno</span>
+                    </div>
+                    <span class="producto-precio">MXN $350.00</span>
+                    <button class="btn-add" onclick="agregarAlCarrito(this)">+</button>
+                </li>
+                <li data-nombre="Pastel de frutas" data-precio="370.00">
+                    <div class="producto-info">
+                        <img src="https://chedrauimx.vtexassets.com/arquivos/ids/58423012-800-auto?v=638986038353430000&width=800&height=auto&aspect=true" alt="Pastel de frutas" class="producto-img" onclick="abrirVisor('https://chedrauimx.vtexassets.com/arquivos/ids/58423012-800-auto?v=638986038353430000&width=800&height=auto&aspect=true')">
+                        <span class="producto-nombre">Pastel de frutas</span>
+                    </div>
+                    <span class="producto-precio">MXN $370.00</span>
+                    <button class="btn-add" onclick="agregarAlCarrito(this)">+</button>
+                </li>
+                <li data-nombre="Pastel de chocolate profundo" data-precio="380.00">
+                    <div class="producto-info">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSuRYpy21oqFazwCVsakTzd6qQk_KNT3106wA&s" alt="Pastel de chocolate profundo" class="producto-img" onclick="abrirVisor('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSuRYpy21oqFazwCVsakTzd6qQk_KNT3106wA&s')">
+                        <span class="producto-nombre">Pastel de chocolate profundo</span>
+                    </div>
+                    <span class="producto-precio">MXN $380.00</span>
+                    <button class="btn-add" onclick="agregarAlCarrito(this)">+</button>
+                </li>
+                <li data-nombre="Pastel capas de chocolate y fresa" data-precio="380.00">
+                    <div class="producto-info">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgZjyTpcf9algBCOfVwf7rBbANf8zFf33tEFy3vwUp6YhavmiJ_LEcXytqTueFDGm_NfY&usqp=CAU" alt="Pastel capas de chocolate y fresa porción" class="producto-img" onclick="abrirVisor('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgZjyTpcf9algBCOfVwf7rBbANf8zFf33tEFy3vwUp6YhavmiJ_LEcXytqTueFDGm_NfY&usqp=CAU')">
+                        <span class="producto-nombre">Pastel capas de chocolate y fresa</span>
+                    </div>
+                    <span class="producto-precio">MXN $380.00</span>
+                    <button class="btn-add" onclick="agregarAlCarrito(this)">+</button>
+                </li>
+            </ul>
+        </div>
+
+        <div class="lista-producto" style="background-color: #b3dfd4; border: 1px solid var(--color-secundario); margin-bottom: 25px;"> 
+            <h3 style="border-bottom: none; margin-bottom: 0;">Productos por Festividad</h3>
+            </div>
+
+        <div class="lista-producto san-valentin">
+            <h3>❤️San Valentín (14 de Febrero)❤️</h3>
+            <ul>
+                <li data-nombre="Magdalenas corazón vainilla" data-precio="12.00">
+                    <div class="producto-info">
+                        <img src="https://thumbs.dreamstime.com/b/magdalena-del-coraz%C3%B3n-en-taza-que-cuece-36748547.jpg" alt="Magdalena de corazón de vainilla" class="producto-img" onclick="abrirVisor('https://thumbs.dreamstime.com/b/magdalena-del-coraz%C3%B3n-en-taza-que-cuece-36748547.jpg')">
+                        <span class="producto-nombre">Magdalenas individuales de corazón de vainilla</span>
+                    </div>
+                    <span class="producto-precio">MXN $12.00</span>
+                    <button class="btn-add" onclick="agregarAlCarrito(this)">+</button>
+                </li>
+                <li data-nombre="Magdalenas corazón chocolate" data-precio="13.00">
+                    <div class="producto-info">
+                        <img src="https://www.gastronomiaycia.com/wp-content/uploads/2015/02/hacermagdalenacorazon-680x474.jpg" alt="Magdalena de corazón de chocolate" class="producto-img" onclick="abrirVisor('https://www.gastronomiaycia.com/wp-content/uploads/2015/02/hacermagdalenacorazon-680x474.jpg')">
+                        <span class="producto-nombre">Magdalenas individuales de corazón de chocolate</span>
+                    </div>
+                    <span class="producto-precio">MXN $13.00</span>
+                    <button class="btn-add" onclick="agregarAlCarrito(this)">+</button>
+                </li>
+                <li data-nombre="Galleta corazón (Rojo)" data-precio="10.00">
+                    <div class="producto-info">
+                        <img src="https://www.recetasnestlecam.com/sites/default/files/srh_recipes/77c0d28f86405558d65bda087430f176.jpg" alt="Galleta de corazón roja" class="producto-img" onclick="abrirVisor('https://www.recetasnestlecam.com/sites/default/files/srh_recipes/77c0d28f86405558d65bda087430f176.jpg')">
+                        <span class="producto-nombre">Galleta de mantequilla con forma de corazón (Rojo)</span>
+                    </div>
+                    <span class="producto-precio">MXN $10.00</span>
+                    <button class="btn-add" onclick="agregarAlCarrito(this)">+</button>
+                </li>
+                <li data-nombre="Galleta corazón (Rosa)" data-precio="10.00">
+                    <div class="producto-info">
+                        <img src="https://elhornodelucas.com/wp-content/uploads/2014/01/dv1897051.jpg" alt="Galleta de corazón rosa" class="producto-img" onclick="abrirVisor('https://elhornodelucas.com/wp-content/uploads/2014/01/dv1897051.jpg')">
+                        <span class="producto-nombre">Galleta de mantequilla con forma de corazón (Rosa)</span>
+                    </div>
+                    <span class="producto-precio">MXN $10.00</span>
+                    <button class="btn-add" onclick="agregarAlCarrito(this)">+</button>
+                </li>
+            </ul>
+        </div>
+
+        <div class="lista-producto dieciseis-sept">
+            <h3>📅🎉16 de Septiembre🎉📅</h3>
+            <ul>
+                <li data-nombre="Concha tricolor" data-precio="10.00">
+                    <div class="producto-info">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkFHiDBoJJ8bj__zc5d-SMs2e2K1sdIur6eg&s" alt="Concha tricolor" class="producto-img" onclick="abrirVisor('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkFHiDBoJJ8bj__zc5d-SMs2e2K1sdIur6eg&s')">
+                        <span class="producto-nombre">Concha tricolor</span>
+                    </div>
+                    <span class="producto-precio">MXN $10.00</span>
+                    <button class="btn-add" onclick="agregarAlCarrito(this)">+</button>
+                </li>
+                <li data-nombre="Magdalena tricolor" data-precio="12.00">
+                    <div class="producto-info">
+                        <img src="https://i.pinimg.com/originals/94/2d/53/942d53205510c4f97e17346775a97243.jpg" alt="Magdalena tricolor" class="producto-img" onclick="abrirVisor('https://i.pinimg.com/originals/94/2d/53/942d53205510c4f97e17346775a97243.jpg')">
+                        <span class="producto-nombre">Magdalena tricolor</span>
+                    </div>
+                    <span class="producto-precio">MXN $12.00</span>
+                    <button class="btn-add" onclick="agregarAlCarrito(this)">+</button>
+                </li>
+                <li data-nombre="Galletas de mantequilla tricolor" data-precio="10.00">
+                    <div class="producto-info">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtZjVj4Hqle9nuhLPxFT9CFrPzSKNeeK1lKg&s" alt="Galletas de mantequilla tricolor" class="producto-img" onclick="abrirVisor('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtZjVj4Hqle9nuhLPxFT9CFrPzSKNeeK1lKg&s')">
+                        <span class="producto-nombre">Galletas de mantequilla tricolor</span>
+                    </div>
+                    <span class="producto-precio">MXN $10.00</span>
+                    <button class="btn-add" onclick="agregarAlCarrito(this)">+</button>
+                </li>
+            </ul>
+        </div>
+
+        <div class="lista-producto dia-muertos">
+            <h3>🌸Día de Muertos🌸</h3>
+            <ul>
+                <li data-nombre="Pan de muerto tradicional" data-precio="10.00">
+                    <div class="producto-info">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSS6gellmnUm2GkBaPapQJFhyCjANfp9hJH7T_cDqF2LJBA4F90q9fLnZdWcbdIrOZPv4k&usqp=CAU" alt="Pan de muerto tradicional" class="producto-img" onclick="abrirVisor('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSS6gellmnUm2GkBaPapQJFhyCjANfp9hJH7T_cDqF2LJBA4F90q9fLnZdWcbdIrOZPv4k&usqp=CAU')">
+                        <span class="producto-nombre">Pan de muerto tradicional</span>
+                    </div>
+                    <span class="producto-precio">MXN $10.00</span>
+                    <button class="btn-add" onclick="agregarAlCarrito(this)">+</button>
+                </li>
+                <li data-nombre="Galletas de mantequilla día de muertos" data-precio="11.00">
+                    <div class="producto-info">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgKtujW3ECaVCzJuclRSyA7yWZ233JZkd2XA&s" alt="Galletas de mantequilla día de muertos" class="producto-img" onclick="abrirVisor('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgKtujW3ECaVCzJuclRSyA7yWZ233JZkd2XA&s')">
+                        <span class="producto-nombre">Galletas de mantequilla día de muertos</span>
+                    </div>
+                    <span class="producto-precio">MXN $11.00</span>
+                    <button class="btn-add" onclick="agregarAlCarrito(this)">+</button>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="lista-producto navidad">
+            <h3>🎄Navidad🎄</h3>
+            <ul>
+                <li data-nombre="Magdalena navideña" data-precio="12.00">
+                    <div class="producto-info">
+                        <img src="https://www.suqiee.com.mx/wp-content/uploads/2020/12/instagram-bollitos-navidenos-1.jpg" alt="Magdalena navideños" class="producto-img" onclick="abrirVisor('https://www.suqiee.com.mx/wp-content/uploads/2020/12/instagram-bollitos-navidenos-1.jpg')">
+                        <span class="producto-nombre">Magdalena navideña</span>
+                    </div>
+                    <span class="producto-precio">MXN $12.00</span>
+                    <button class="btn-add" onclick="agregarAlCarrito(this)">+</button>
+                </li>
+                <li data-nombre="Galletas navideñas" data-precio="11.00">
+                    <div class="producto-info">
+                        <img src="https://www.pequerecetas.com/wp-content/uploads/2023/11/galletas-de-mantequilla-de-navidad.jpg" alt="Galletas navideñas" class="producto-img" onclick="abrirVisor('https://www.pequerecetas.com/wp-content/uploads/2023/11/galletas-de-mantequilla-de-navidad.jpg')">
+                        <span class="producto-nombre">Galletas navideñas</span>
+                    </div>
+                    <span class="producto-precio">MXN $11.00</span>
+                    <button class="btn-add" onclick="agregarAlCarrito(this)">+</button>
+                </li>
+            </ul>
+        </div>
+
+        </div>
+    </section>
+    
+    <section id="quienes-somos" class="seccion">
+        <h2 class="h2-quienes-somos">Nuestra Historia</h2>
+        <p style="text-align: center; font-size: 1.1em;">
+            <strong>El Horno Encantado</strong> nació del amor por el pan y la repostería, con la misión de convertir un alimento cotidiano en una experiencia única.
+        </p>
+        <p>Nuestro equipo de panaderos expertos, respaldado por la experiencia en Planeación Financiera y un profundo conocimiento del mercado de Tuxpan, trabaja cada día para innovar y sorprenderte con sabores frescos y mágicos.</p>
+        <p>No solo elaboramos pan de forma artesanal y fresca, como nuestra principal fortaleza, sino que nos esforzamos por la excelencia en cada detalle, desde la atención personalizada hasta el uso de empaques ecológicos.</p>
+        <p style="text-align: center; font-style: italic;">¡Ven y déjate cautivar por la calidad que se une con la magia de lo cotidiano!</p>
+    </section>
+
+    <section id="contacto" class="seccion">
+        <h2>Contacto y Ubicación</h2>
+        <p class="texto-contacto">¿Tienes una pregunta o quieres hacer un pedido especial? Contáctanos:</p>
+    
+    <div class="info-contacto">
+        
+        <div class="contacto-item">
+            <h3>Teléfono</h3>
+            <p>Para pedidos y consultas rápidas:</p>
+            <strong>238 111 9972</strong>
+        </div>
+
+        <div class="contacto-item">
+            <h3>Correo Electrónico</h3>
+            <p>Para información corporativa o solicitudes especiales:</p>
+            <strong>javier.carrillo08@gmail.com</strong>
+        </div>
+
+        <div class="contacto-item">
+            <h3>Localización</h3>
+            <p>Visita nuestro local en:</p>
+            <strong>Blvd. Demetrio Ruiz Malerva 283, Zapote Gordo, 92860, Tuxpan, Ver.</strong>
+            <div style="text-align: center; margin-top: 30px;">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3744.7573909788096!2d-97.39178698501062!3d20.95831908605282!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d4752c08a901ff%3A0x82f28b7a97754f15!2sBlvd.%20Demetrio%20Ruiz%20Malerva%20283%2C%20Zapote%20Gordo%2C%2092860%20Tuxpan%2C%20Ver.!5e0!3m2!1ses!2smx!4v1703622405021!5m2!1ses!2smx" 
+                width="100%" 
+                height="350" 
+                style="border:0; border-radius: 8px;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+            </div>
+        </div>
+
+    </div>
+    </section>
+
+    <footer>
+        <p>© 2025 El Horno Encantado - Panadería Artesanal. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        // Array para almacenar los productos en el carrito
+        let carrito = [];
+        const preciosBase = {
+            "Concha de vainilla": 15.00,
+            "Concha de chocolate": 15.00,
+            "Concha de fresa": 15.00,
+            "Cuernitos": 12.00,
+            "Orejas": 10.00,
+            "Yoyos": 18.00,
+            "Barquillo relleno": 25.00,
+            "Barquillo de chocolate": 28.00,
+            "Bolillo": 5.00,
+            "Panqué de vainilla": 35.00,
+            "Panqué de chocolate": 40.00,
+            "Pan de ojo": 18.00,
+            "Magdalenas": 10.00,
+            "Magdalenas de fresa": 12.00,
+            "Magdalenas rellenas de chocolate": 15.00,
+            "Galletas de mantequilla": 8.00,
+            "Pastel de 3 leches (Med)": 280.00,
+            "Pastel de vainilla con durazno (Med)": 300.00,
+            "Pastel de frutas (Med)": 320.00,
+            "Pastel de chocolate profundo (Med)": 350.00,
+            "Pastel capas de chocolate y fresa (Med)": 380.00,
+            "Pastel de 3 leches (Rebanada)": 45.00,
+            "Pastel de vainilla con durazno (Rebanada)": 50.00,
+            "Pastel de frutas (Rebanada)": 55.00,
+            "Pastel de chocolate profundo (Rebanada)": 60.00,
+            "Pastel capas de chocolate y fresa (Rebanada)": 65.00,
+            "Magdalenas corazón vainilla": 20.00,
+            "Magdalenas corazón chocolate": 22.00,
+            "Galleta corazón (Rojo)": 18.00,
+            "Galleta corazón (Rosa)": 18.00,
+            "Concha tricolor": 20.00,
+            "Magdalena tricolor": 15.00,
+            "Galletas de mantequilla tricolor": 10.00,
+            "Pan de muerto tradicional": 28.00,
+            "Galletas de mantequilla día de muertos": 15.00,
+            "Magdalena navideña": 18.00,
+            "Galletas navideñas": 12.00
+        };
+
+        function actualizarContador() {
+            document.getElementById('contador-carrito').innerText = carrito.length;
+        }
+
+        function agregarAlCarrito(boton) {
+            const li = boton.closest('li');
+            const nombre = li.getAttribute('data-nombre');
+            const precio = parseFloat(li.getAttribute('data-precio'));
+
+            carrito.push({ nombre, precio });
+            actualizarContador();
+            console.log(`Añadido al carrito: ${nombre}`);
+        }
+
+        function calcularTotal() {
+            return carrito.reduce((sum, item) => sum + item.precio, 0).toFixed(2);
+        }
+
+        function abrirModal(idModal) {
+            if (idModal === 'modal-carrito') {
+                if (carrito.length === 0) {
+                    alert('El carrito está vacío. Agrega productos para continuar.');
+                    return;
+                }
+                mostrarContenidoCarrito();
+            }
+            document.getElementById(idModal).style.display = 'block';
+            document.body.classList.add('modal-open');
+        }
+
+        function cerrarModal(idModal) {
+            document.getElementById(idModal).style.display = 'none';
+            document.body.classList.remove('modal-open');
+        }
+
+        function mostrarContenidoCarrito() {
+            const lista = document.getElementById('lista-carrito');
+            lista.innerHTML = '';
+            const totalElement = document.getElementById('total-carrito');
+            
+            if (carrito.length === 0) {
+                lista.innerHTML = '<li>El carrito está vacío.</li>';
+                totalElement.innerText = 'Total: MXN $0.00';
+                return;
+            }
+
+            const conteo = carrito.reduce((acc, item) => {
+                // Almacena un array de índices donde aparece cada producto para la eliminación
+                acc[item.nombre] = acc[item.nombre] || { cantidad: 0, indices: [] };
+                acc[item.nombre].cantidad++;
+                // Almacena el índice de la última aparición para que podamos referenciarlo
+                acc[item.nombre].indices.push(carrito.indexOf(item)); 
+                return acc;
+            }, {});
+
+            let total = 0;
+            
+            // Iteramos sobre el conteo para mostrar la lista agrupada
+            for (const nombre in conteo) {
+                const itemInfo = conteo[nombre];
+                const cantidad = itemInfo.cantidad;
+                // Tomamos el primer índice del grupo como referencia para el precio/nombre
+                const precioUnidad = preciosBase[nombre];
+                const subtotal = cantidad * precioUnidad;
+                total += subtotal;
+
+                const li = document.createElement('li');
+                // El último índice almacenado en el array 'indices' lo usaremos para el botón de eliminar
+                const indiceParaEliminar = itemInfo.indices[0]; 
+                
+                li.innerHTML = `
+                    <span>${cantidad}x ${nombre}</span>
+                    <div style="display: flex; align-items: center;">
+                        <span style="font-weight: normal; margin-right: 15px;">MXN $${subtotal.toFixed(2)}</span>
+                        <button 
+                            class="btn-eliminar" 
+                            onclick="eliminarProducto('${nombre}')">
+                            &times;
+                        </button>
+                    </div>
+                `;
+                lista.appendChild(li);
+            }
+
+            totalElement.innerText = `Total: MXN $${total.toFixed(2)}`;
+            document.getElementById('total-pago-modal').innerText = `MXN $${total.toFixed(2)}`;
+        }
+
+        function eliminarProducto(nombreProducto) {
+            // Busca el índice del primer producto que coincida con el nombre
+            const index = carrito.findIndex(item => item.nombre === nombreProducto);
+
+            if (index > -1) {
+                // Elimina solo una instancia del producto
+                carrito.splice(index, 1);
+                
+                // Vuelve a cargar el modal del carrito para reflejar el cambio
+                mostrarContenidoCarrito();
+                actualizarContador();
+                console.log(`Producto eliminado: ${nombreProducto}`);
+            }
+        }
+
+        function abrirModalPago() {
+            cerrarModal('modal-carrito');
+            abrirModal('modal-pago');
+        }
+
+        function procesarPago(event) {
+            event.preventDefault(); // Evita que el formulario se envíe realmente
+            
+            const total = calcularTotal();
+            alert(`Pago simulado de MXN $${total} procesado. Gracias por tu compra en El Horno Encantado!`);
+            
+            // Simular limpieza de carrito y cierre
+            carrito = [];
+            actualizarContador();
+            cerrarModal('modal-pago');
+            mostrarSeccion('inicio');
+        }
+        
+        // FUNCIÓN PARA EL VISOR DE IMÁGENES (LIGHTBOX)
+        function abrirVisor(urlImagen) {
+            const visor = document.getElementById('visor-imagen');
+            const imagenGrande = document.getElementById('imagen-grande');
+            
+            // Si la URL es una URL de ejemplo (local o relativa), úsala tal cual
+            if (urlImagen.includes('http') || urlImagen.includes('.jpg') || urlImagen.includes('.png')) {
+                 imagenGrande.src = urlImagen;
+            } else {
+                 // Aquí puedes manejar una imagen por defecto si la URL es dudosa
+                 imagenGrande.src = 'ruta_a_imagen_por_defecto.jpg'; 
+            }
+           
+            visor.style.display = 'block';
+            document.body.classList.add('modal-open');
+        }
+
+        function cerrarVisor(event) {
+            const visor = document.getElementById('visor-imagen');
+            if (event.target.id === 'visor-imagen') {
+                visor.style.display = 'none';
+                document.body.classList.remove('modal-open');
+            }
+        }
+        
+        // FUNCIÓN PARA LA NAVEGACIÓN (CAMBIO DE SECCIÓN)
+        function mostrarSeccion(idSeccion) {
+            const secciones = document.querySelectorAll('.seccion');
+            secciones.forEach(seccion => {
+                seccion.classList.remove('active');
+            });
+            const seccionActiva = document.getElementById(idSeccion);
+            if (seccionActiva) {
+                seccionActiva.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+        
+        // INICIO AUTOMÁTICO
+        document.addEventListener('DOMContentLoaded', () => {
+             mostrarSeccion('inicio');
+             
+             // Cierre de modales con tecla ESC
+             document.addEventListener('keydown', function(e) {
+                if (e.key === "Escape") {
+                    cerrarModal('modal-carrito');
+                    cerrarModal('modal-pago');
+                    document.getElementById('visor-imagen').style.display = 'none';
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
